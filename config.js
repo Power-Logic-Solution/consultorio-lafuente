@@ -7,5 +7,6 @@ window.DENTAL_CONFIG = {
   supabaseKey: "sb_publishable_cSZhiQECjF6t3jtng1zwcw_Bqw8KC9W",
   // Nombre y color que se muestran antes de iniciar sesión (luego se pueden cambiar en Ajustes)
   nombre: "Consultorio Dental La Fuente",
-  color: "#0f766e"
+  color: "#0f766e",
+  demo: false
 };

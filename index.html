@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Consultorio Dental La Fuente</title>
+<title>Consultorio Dental</title>
 <meta name="claude:search" content="Sistema de gestión para un consultorio dental. Se agendan citas por día o semana, se registran pacientes con antecedentes médicos, odontograma, historia clínica, presupuestos y pagos. Diseño limpio en verde azulado con barra lateral. También llamado software odontológico o agenda de dentista.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f766e">
@@ -956,6 +956,7 @@ setTimeout(async()=>{applyBrand();
       sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>{if(ev==='PASSWORD_RECOVERY')showLogin('nueva');else if(ses?.user)start(ses.user);else if(ev==='SIGNED_OUT')stop()},0));
       const{data:{session}}=await sb.auth.getSession();if(session?.user)start(session.user);else if(!/type=recovery/.test(location.hash))showLogin('entrar')}
     catch(e){document.body.innerHTML=`<div class="loading">No se pudo conectar con la base de datos: ${esc(e?.message||e)}</div>`}}
+  else if(CFG.demo){const b=$('#banner');b.hidden=false;b.innerHTML='<b>Modo demostración:</b> los datos se guardan solo en este navegador.';$('#logout').textContent='Recargar';await start(null);if(!DB.pacientes.length)await demo()}
   else{document.body.innerHTML='<div class="loading">Sistema en configuración: falta conectar la base de datos en config.js.</div>'}
 },0);
 </script>
